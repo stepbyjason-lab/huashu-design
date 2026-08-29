@@ -55,7 +55,7 @@ async function main() {
   }
   console.log(`Found ${files.length} slides in ${slidesDir}`);
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
   const ctx = await browser.newContext({ viewport: { width, height } });
 
   // 1) Render each HTML to its own PDF buffer

@@ -60,7 +60,7 @@ async function main() {
 
   console.log(`Rendering ${path.basename(htmlAbs)} → ${path.basename(outFile)}`);
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
   const ctx = await browser.newContext({ viewport: { width, height } });
   const page = await ctx.newPage();
 

@@ -54,7 +54,10 @@ def verify_html(html_path, viewports=None, slides=0, output_dir=None, show=False
     page_errors = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=not show)
+        try:
+            browser = p.chromium.launch(channel="chrome", headless=not show)
+        except Exception:
+            browser = p.chromium.launch(headless=not show)
 
         for viewport in viewports:
             context = browser.new_context(viewport=viewport, device_scale_factor=2)

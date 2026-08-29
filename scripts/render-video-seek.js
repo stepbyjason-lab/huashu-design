@@ -118,7 +118,7 @@ async function renderFrames(context, url, frames) {
 (async () => {
   fs.mkdirSync(TMP_DIR, { recursive: true });
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
   const url = 'file://' + HTML_ABS;
 
   const context = await browser.newContext({

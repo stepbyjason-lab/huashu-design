@@ -1101,11 +1101,11 @@ async function html2pptx(htmlFile, pres, options = {}) {
   try {
     // Use Chrome on macOS, default Chromium on Unix
     const launchOptions = { env: { TMPDIR: tmpDir } };
-    if (process.platform === 'darwin') {
-      launchOptions.channel = 'chrome';
-    }
 
-    const browser = await chromium.launch(launchOptions);
+    // Prefer the installed Chrome on every platform; fall back to bundled Chromium.
+    const browser = await chromium
+      .launch({ ...launchOptions, channel: 'chrome' })
+      .catch(() => chromium.launch(launchOptions));
 
     let bodyDimensions;
     let slideData;
