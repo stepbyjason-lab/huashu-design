@@ -80,7 +80,10 @@ def main(argv):
     failed = []
     with sync_playwright() as p:
         try:
-            browser = p.chromium.launch()
+            try:
+                browser = p.chromium.launch(channel='chrome')
+            except Exception:
+                browser = p.chromium.launch()
         except Exception as e:
             print('Chromium 启动失败：', str(e).splitlines()[0], '\n装一下：python3 -m playwright install chromium')
             return 2

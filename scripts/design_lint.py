@@ -252,7 +252,10 @@ def collect(paths, viewport=(1440, 900), min_body=14, min_label=12):
         sys.exit(0)
     results = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        try:
+            browser = pw.chromium.launch(channel='chrome')
+        except Exception:
+            browser = pw.chromium.launch()
         for path in expand(paths):
             page = browser.new_page(viewport={'width': viewport[0], 'height': viewport[1]})
             errors = []

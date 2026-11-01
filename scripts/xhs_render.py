@@ -137,7 +137,10 @@ def main():
     made, bad = [], 0
     with sync_playwright() as p:
         try:
-            browser = p.chromium.launch()
+            try:
+                browser = p.chromium.launch(channel='chrome')
+            except Exception:
+                browser = p.chromium.launch()
         except Exception as e:
             sys.exit(f'Chromium 启动失败：{str(e).splitlines()[0]}\n装一下：python3 -m playwright install chromium')
         page = browser.new_page(viewport={'width': W, 'height': H})

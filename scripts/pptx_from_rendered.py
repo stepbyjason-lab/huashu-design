@@ -244,7 +244,10 @@ async def render(html, selector, asset_dir, scale):
     from playwright.async_api import async_playwright
     os.makedirs(asset_dir, exist_ok=True)
     async with async_playwright() as p:
-        br = await p.chromium.launch()
+        try:
+            br = await p.chromium.launch(channel="chrome")
+        except Exception:
+            br = await p.chromium.launch()
         pg = await br.new_page(viewport={"width": 1920, "height": 1080},
                                device_scale_factor=scale)
         await pg.goto("file://" + os.path.abspath(html))

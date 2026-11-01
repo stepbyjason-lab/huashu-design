@@ -45,10 +45,14 @@ def detect():
     image = [s for s in IMAGE_SKILLS if s in skills]
     tools = {t: bool(shutil.which(t)) for t in ('node', 'ffmpeg', 'npx')}
     tools['playwright(py)'] = False
-    try:   # 包装了不够，chromium 也要在
+    try:   # 包装了不够，浏览器也要在：先认已装的 Chrome，再认自带 Chromium
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            tools['playwright(py)'] = Path(p.chromium.executable_path).exists()
+            try:
+                p.chromium.launch(channel='chrome').close()
+                tools['playwright(py)'] = True
+            except Exception:
+                tools['playwright(py)'] = Path(p.chromium.executable_path).exists()
     except Exception:
         pass
     siblings = {s: skills.get(s) for s in SIBLINGS}
