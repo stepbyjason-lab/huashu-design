@@ -24,7 +24,10 @@ class Offline(unittest.TestCase):
             self.assertIn('像素差', r.stdout)
             from playwright.sync_api import sync_playwright
             with sync_playwright() as pw:
-                b = pw.chromium.launch()
+                try:
+                    b = pw.chromium.launch(channel='chrome')
+                except Exception:
+                    b = pw.chromium.launch()
                 pg = b.new_page()
                 pg.route('**/*', lambda x: x.abort() if x.request.url.startswith('http') else x.continue_())
                 pg.goto(out.as_uri())

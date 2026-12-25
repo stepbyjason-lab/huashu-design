@@ -90,7 +90,10 @@ def main():
                 pass
 
     with sync_playwright() as pw:
-        br = pw.chromium.launch()
+        try:
+            br = pw.chromium.launch(channel='chrome')
+        except Exception:
+            br = pw.chromium.launch()
         pg = br.new_page(viewport={'width': 1440, 'height': 900})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
@@ -281,7 +284,10 @@ def main():
 
     # 4. 断网重开，比一遍
     with sync_playwright() as pw:
-        br = pw.chromium.launch()
+        try:
+            br = pw.chromium.launch(channel='chrome')
+        except Exception:
+            br = pw.chromium.launch()
         pg = br.new_page(viewport={'width': 1440, 'height': 900})
         errs2 = []
         pg.on('pageerror', lambda e: errs2.append(str(e)[:200]))

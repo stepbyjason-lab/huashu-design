@@ -205,7 +205,10 @@ def cmd_shot(a):
 
     lines, errors = [], []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        try:
+            browser = p.chromium.launch(channel='chrome')
+        except Exception:
+            browser = p.chromium.launch()
         for label, (w, h) in views:
             pg = browser.new_page(viewport={"width": w, "height": h})
             use_vendor(pg)
