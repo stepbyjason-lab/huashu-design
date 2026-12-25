@@ -14,8 +14,7 @@
  * trade-off：
  *   - PDF 不可再编辑文字（要改回到 HTML 改）
  *
- * 依赖：playwright pdf-lib
- *   npm install playwright pdf-lib
+ * 依赖：playwright pdf-lib（npm install --omit=dev --prefix <本 skill 目录>，装一次）
  *
  * 会按文件名排序（01-xxx.html → 02-xxx.html → ...）
  */
@@ -55,7 +54,7 @@ async function main() {
   }
   console.log(`Found ${files.length} slides in ${slidesDir}`);
 
-  const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
+  const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()).catch(() => chromium.launch({ channel: 'msedge' }));  // Chrome 优先；没有则内置 Chromium，再 Edge
   const ctx = await browser.newContext({ viewport: { width, height } });
 
   // 1) Render each HTML to its own PDF buffer

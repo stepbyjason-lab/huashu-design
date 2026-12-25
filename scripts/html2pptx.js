@@ -930,10 +930,11 @@ module.exports = async function html2pptx(htmlFile, pres, options) {
   let extraction;
   try {
     const launchOptions = { env: Object.assign({}, process.env, { TMPDIR: tmpDir }) };
-    // Prefer the installed Chrome on every platform; fall back to bundled Chromium.
+    // Prefer the installed Chrome on every platform; fall back to bundled Chromium, then Edge.
     browser = await chromium
       .launch({ ...launchOptions, channel: 'chrome' })
-      .catch(() => chromium.launch(launchOptions));
+      .catch(() => chromium.launch(launchOptions))
+      .catch(() => chromium.launch({ ...launchOptions, channel: 'msedge' }));
     const page = await browser.newPage();
     await page.goto('file://' + absHtmlPath);
 
